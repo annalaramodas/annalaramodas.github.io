@@ -252,13 +252,27 @@ footer nav a{color:#F7F3EE}
   function mostrar(){ var f=lista[atual]; zi.src=f.foto; zi.alt=f.legenda||'Look do provador';
     document.getElementById('zoom-leg').textContent=f.legenda||'';
     document.getElementById('zoom-cont').textContent=(atual+1)+' de '+lista.length;
-    var msg='Oi! Vi no site o look do provador'+(f.legenda?': '+f.legenda:'')+'. Ainda tem disponível?';
+    var foto=new URL(f.foto,location.href).href;
+    var msg='Oi! Vi no site o look do provador'+(f.legenda?': '+f.legenda:'')+'. Ainda tem disponível?\n\nFoto: '+foto;
     document.getElementById('zoom-wpp').href='https://wa.me/5534998555652?text='+encodeURIComponent(msg);
     var um=lista.length<2; document.getElementById('zoom-ant').style.display=um?'none':''; document.getElementById('zoom-prox').style.display=um?'none':''; }
   function abrir(i){ atual=i; mostrar(); z.classList.add('aberto'); document.body.style.overflow='hidden'; document.getElementById('zoom-fechar').focus(); }
   function fechar(){ z.classList.remove('aberto'); document.body.style.overflow=''; }
   function passo(d){ atual=(atual+d+lista.length)%lista.length; mostrar(); }
   window.abrir=abrir;
+  // Passa as fotos sozinho a cada 5 s (só no carrossel do celular)
+  var box=document.getElementById('provador-fotos');
+  var pausa=0, reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['touchstart','pointerdown','wheel'].forEach(function(ev){ box.addEventListener(ev,function(){ pausa=Date.now()+12000; },{passive:true}); });
+  setInterval(function(){
+    if(reduz||z.classList.contains('aberto')||Date.now()<pausa||document.hidden) return;
+    if(box.scrollWidth<=box.clientWidth+5) return; // grade no computador: nada a fazer
+    var r=box.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; // fora da tela
+    var item=box.firstElementChild; if(!item) return;
+    var passo=item.getBoundingClientRect().width+14;
+    var fim=box.scrollLeft+box.clientWidth>=box.scrollWidth-5;
+    box.scrollTo({left:fim?0:box.scrollLeft+passo,behavior:'smooth'});
+  },5000);
   document.getElementById('zoom-fechar').onclick=fechar;
   document.getElementById('zoom-ant').onclick=function(){passo(-1);};
   document.getElementById('zoom-prox').onclick=function(){passo(1);};
