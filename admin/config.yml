@@ -1,0 +1,39 @@
+# Painel de administração do site Anna Lara Modas (Sveltia CMS)
+backend:
+  name: github
+  repo: annalaramodas/annalaramodas.github.io
+  branch: main
+
+# Onde as fotos enviadas pelo painel são salvas no repositório
+media_folder: site/fotos/provador
+public_folder: /site/fotos/provador
+
+collections:
+  - name: site
+    label: Site
+    files:
+      - name: provador
+        label: Provador da semana
+        file: site/dados/provador.json
+        fields:
+          - label: Título da seção
+            name: titulo
+            widget: string
+            default: Provador da semana
+          - label: Texto
+            name: texto
+            widget: text
+            required: false
+          - label: Fotos
+            name: fotos
+            widget: list
+            label_singular: Foto
+            summary: "{{fields.legenda}}"
+            fields:
+              - label: Foto
+                name: foto
+                widget: image
+              - label: Descrição (opcional)
+                name: legenda
+                widget: string
+                required: false

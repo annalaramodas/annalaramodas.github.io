@@ -1,0 +1,10 @@
+{
+  "titulo": "Provador da semana",
+  "texto": "Os looks que passaram pelo nosso provador nesta semana.",
+  "fotos": [
+    { "foto": "/site/fotos/provador/provador-1.jpg", "legenda": "Vestido longo" },
+    { "foto": "/site/fotos/provador/provador-2.jpg", "legenda": "Conjunto de tricô" },
+    { "foto": "/site/fotos/provador/provador-3.jpg", "legenda": "Vestido de babados" },
+    { "foto": "/site/fotos/provador/provador-4.jpg", "legenda": "Vestido rosa" }
+  ]
+}
