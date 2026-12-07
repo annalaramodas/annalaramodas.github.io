@@ -80,6 +80,18 @@ footer nav a{color:#F7F3EE}
 /* whatsapp fixo */
 .wpp{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(20,18,16,.25)}
 .wpp img{width:38px;height:38px}
+/* zoom do provador */
+.provador img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(20,18,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 24px}
+.zoom.aberto{display:flex}
+.zoom img{max-width:min(92vw,900px);max-height:calc(100vh - 170px);object-fit:contain;border-radius:6px;touch-action:pan-y}
+.zoom .leg{color:#F7F3EE;font-size:16px;margin:14px 0 12px;text-align:center;min-height:1.2em}
+.zoom .fechar,.zoom .seta{position:absolute;border:0;background:rgba(247,243,238,.12);color:#F7F3EE;width:48px;height:48px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zoom .fechar{top:12px;right:12px}
+.zoom .seta{top:50%;transform:translateY(-50%)}
+.zoom .ant{left:12px}.zoom .prox{right:12px}
+.zoom .btn{border-color:#F7F3EE;color:#F7F3EE}
+.zoom .cont{color:#CFC5B8;font-size:13px;position:absolute;top:26px;left:50%;transform:translateX(-50%)}
 .dica{display:none}
 @media (max-width:640px){
  header{position:static}
@@ -221,9 +233,39 @@ footer nav a{color:#F7F3EE}
 
 <a class="wpp" href="https://wa.me/5534998555652" aria-label="Fale com a Anna Lara Modas no WhatsApp"><img src="fotos/whatsapp-verde.svg" alt=""></a>
 
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada do provador">
+ <span class="cont" id="zoom-cont"></span>
+ <button class="fechar" type="button" id="zoom-fechar" aria-label="Fechar">×</button>
+ <button class="seta ant" type="button" id="zoom-ant" aria-label="Foto anterior">‹</button>
+ <img id="zoom-img" alt="">
+ <p class="leg" id="zoom-leg"></p>
+ <a class="btn" id="zoom-wpp" href="https://wa.me/5534998555652"><img src="fotos/whatsapp-branco.svg" alt="" style="width:20px;height:20px">Quero esse look</a>
+ <button class="seta prox" type="button" id="zoom-prox" aria-label="Próxima foto">›</button>
+</div>
+
 <script>
 // Carrega o "Provador da semana" do arquivo editado pelo painel (/admin)
 (function(){
+  var lista=[], atual=0, z=document.getElementById('zoom'), zi=document.getElementById('zoom-img');
+  function mostrar(){ var f=lista[atual]; zi.src=f.foto; zi.alt=f.legenda||'Look do provador';
+    document.getElementById('zoom-leg').textContent=f.legenda||'';
+    document.getElementById('zoom-cont').textContent=(atual+1)+' de '+lista.length;
+    var msg='Oi! Vi no site o look do provador'+(f.legenda?': '+f.legenda:'')+'. Ainda tem disponível?';
+    document.getElementById('zoom-wpp').href='https://wa.me/5534998555652?text='+encodeURIComponent(msg);
+    var um=lista.length<2; document.getElementById('zoom-ant').style.display=um?'none':''; document.getElementById('zoom-prox').style.display=um?'none':''; }
+  function abrir(i){ atual=i; mostrar(); z.classList.add('aberto'); document.body.style.overflow='hidden'; document.getElementById('zoom-fechar').focus(); }
+  function fechar(){ z.classList.remove('aberto'); document.body.style.overflow=''; }
+  function passo(d){ atual=(atual+d+lista.length)%lista.length; mostrar(); }
+  window.abrir=abrir;
+  document.getElementById('zoom-fechar').onclick=fechar;
+  document.getElementById('zoom-ant').onclick=function(){passo(-1);};
+  document.getElementById('zoom-prox').onclick=function(){passo(1);};
+  z.addEventListener('click',function(e){ if(e.target===z) fechar(); });
+  document.addEventListener('keydown',function(e){ if(!z.classList.contains('aberto')) return;
+    if(e.key==='Escape') fechar(); if(e.key==='ArrowRight') passo(1); if(e.key==='ArrowLeft') passo(-1); });
+  var x0=null; zi.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  zi.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50) passo(dx<0?1:-1); });
   var box=document.getElementById('provador-fotos');
   fetch('dados/provador.json?v='+Date.now(),{cache:'no-store'})
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
@@ -234,10 +276,12 @@ footer nav a{color:#F7F3EE}
       box.textContent='';
       var fotos=(d.fotos||[]).filter(function(f){return f&&f.foto;});
       if(!fotos.length){ box.innerHTML='<p class="vazio">Em breve, novos looks no provador.</p>'; return; }
+      lista=[];
       fotos.forEach(function(f){
         var fig=document.createElement('figure');
         var img=document.createElement('img');
         img.src=f.foto; img.alt=f.legenda||'Look do provador'; img.loading='lazy';
+        (function(i){ img.addEventListener('click',function(){ abrir(i); }); })(lista.length); lista.push(f);
         fig.appendChild(img);
         if(f.legenda){ var c=document.createElement('figcaption'); c.textContent=f.legenda; fig.appendChild(c); }
         box.appendChild(fig);
