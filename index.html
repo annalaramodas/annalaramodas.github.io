@@ -3,53 +3,327 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anna Lara Modas | Patos de Minas – Em breve</title>
-<meta name="description" content="Anna Lara Modas – moda feminina em Patos de Minas. Nosso site está chegando. Novidades toda semana, com o precinho que vocês amam.">
+<meta name="robots" content="noindex">
+<title>Anna Lara Modas | Moda feminina em Patos de Minas e Lagoa Formosa</title>
+<meta name="description" content="Anna Lara Modas: moda feminina com lojas em Patos de Minas e Lagoa Formosa. Novidades toda semana, com o precinho que vocês amam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Jost,sans-serif;background:#F7F3EE;color:#141210;min-height:100vh;display:flex}
-main{flex:1;display:flex;flex-wrap:wrap;min-height:100vh}
-.foto{flex:1 1 420px;min-height:340px;background:url(foto.jpg) center 20%/cover #9A9592}
-.conteudo{flex:1 1 460px;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:56px clamp(24px,6vw,88px)}
-.logo{display:block;width:clamp(220px,28vw,300px);height:auto}
-.sel{font-size:13px;letter-spacing:.32em;color:#8A5A2B;font-weight:500;margin:0}
-h1{margin:0;font:400 clamp(48px,7vw,92px)/1 'Bodoni Moda',serif}
-p{margin:0;font-size:19px;line-height:1.6;color:#4A3F35;max-width:480px}
-em{color:#A3241C}
-.botoes{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:500;letter-spacing:.05em;text-decoration:none;border:1px solid #141210;color:#141210}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Jost,sans-serif;color:#141210;background:#F7F3EE}
+img{display:block;max-width:100%}
+a{color:#141210}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,32px)}
+.kick{font-size:13px;letter-spacing:.32em;color:#8A5A2B;font-weight:500;text-transform:uppercase;margin:0}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;margin:0}
+h2{font-size:clamp(34px,4vw,54px);line-height:1.1}
+p{line-height:1.65}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:500;letter-spacing:.05em;text-decoration:none;border:1px solid #141210;color:#141210;background:transparent}
 .btn.cheio{background:#141210;color:#F7F3EE}
 .btn:hover{opacity:.85}
-.wpp{position:fixed;right:20px;bottom:20px;z-index:10;width:62px;height:62px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(20,18,16,.25)}
+.btn img{width:20px;height:20px}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:#F7F3EE;border-bottom:1px solid #E2D8CB}
+.topo{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.topo .logo img{width:170px;height:auto}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;letter-spacing:.05em}
+nav a{text-decoration:none}
+nav a:hover{color:#8A5A2B}
+/* abertura */
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:48px;padding-bottom:80px}
+.hero .txt{flex:1 1 420px;display:flex;flex-direction:column;gap:26px}
+.hero h1{font-size:clamp(40px,5vw,68px);line-height:1.1}
+.hero h1 em{color:#A3241C}
+.hero p{margin:0;font-size:19px;color:#4A3F35;max-width:520px}
+.hero .fotos{flex:1 1 460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hero .fotos img{width:100%;object-fit:cover;border-radius:8px}
+.hero .fotos .grande{grid-row:span 2;height:600px;border-radius:220px 220px 8px 8px;object-position:50% 15%}
+.hero .fotos .peq{height:292px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+/* coleções */
+.escuro{background:#141210;color:#F7F3EE}
+.escuro .kick{color:#D2A877}
+.secao{padding-top:96px;padding-bottom:96px}
+.cab{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:44px}
+.cab p{margin:0;font-size:17px;max-width:440px}
+.escuro .cab p{color:#CFC5B8}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{margin:0;color:inherit;display:flex;flex-direction:column;gap:14px}
+.card figcaption{display:flex;flex-direction:column;gap:6px}
+.card img{width:100%;height:480px;object-fit:cover;border-radius:6px}
+.card small{font-size:15px;line-height:1.5;color:#CFC5B8}
+.card span{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:26px}
+/* provador */
+.centro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:44px}
+.centro p{margin:0;font-size:17px;color:#4A3F35;max-width:560px}
+.provador{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.provador figure{margin:0}
+.provador img{width:100%;height:500px;object-fit:cover;border-radius:6px;background:#E6DCCF}
+.provador figcaption{margin-top:10px;font-size:15px;color:#4A3F35;text-align:center}
+.vazio{text-align:center;color:#6B5A48}
+/* loja */
+.bege{background:#EFE7DC}
+.duas{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.duas>*{flex:1 1 420px;min-width:0}
+.duas>img{width:100%;height:560px;object-fit:cover;object-position:50% 40%;border-radius:8px}
+.duas .txt{display:flex;flex-direction:column;gap:22px}
+.duas .txt p{margin:0;font-size:18px;color:#4A3F35}
+/* visite */
+.info{display:flex;gap:16px;align-items:flex-start;font-size:18px;line-height:1.5}
+.info svg,.info img{flex:none;margin-top:3px;width:24px;height:24px}
+.info strong{display:block;font-weight:600}
+.lojas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.loja{background:#fff;border:1px solid #E2D8CB;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.loja h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:30px;margin:0}
+.loja .mapa{height:240px}
+.mapa{border:0;width:100%;height:460px;border-radius:8px;background:#E6DCCF}
+/* rodapé */
+footer{background:#141210;color:#CFC5B8}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;padding-top:48px;padding-bottom:48px}
+footer img{width:150px;height:auto;filter:invert(1) brightness(1.6)}
+footer nav a{color:#F7F3EE}
+/* whatsapp fixo */
+.wpp{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(20,18,16,.25)}
 .wpp img{width:38px;height:38px}
-.wpp:hover{transform:scale(1.05)}
-.end{font-size:16px;color:#4A3F35;line-height:1.6;border-top:1px solid #E2D8CB;padding-top:22px}
+/* zoom do provador */
+.provador img{cursor:zoom-in}
+.zoom{position:fixed;inset:0;z-index:50;background:rgba(20,18,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 24px}
+.zoom.aberto{display:flex}
+.zoom img{max-width:min(92vw,900px);max-height:calc(100vh - 170px);object-fit:contain;border-radius:6px;touch-action:pan-y}
+.zoom .leg{color:#F7F3EE;font-size:16px;margin:14px 0 12px;text-align:center;min-height:1.2em}
+.zoom .fechar,.zoom .seta{position:absolute;border:0;background:rgba(247,243,238,.12);color:#F7F3EE;width:48px;height:48px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zoom .fechar{top:12px;right:12px}
+.zoom .seta{top:50%;transform:translateY(-50%)}
+.zoom .ant{left:12px}.zoom .prox{right:12px}
+.zoom .btn{border-color:#F7F3EE;color:#F7F3EE}
+.zoom .cont{color:#CFC5B8;font-size:13px;position:absolute;top:26px;left:50%;transform:translateX(-50%)}
+.dica{display:none}
+@media (max-width:640px){
+ header{position:static}
+ .topo .btn{display:none}
+ .topo .logo img{width:140px}
+ /* abertura no celular: foto primeiro, menos texto */
+ .hero{gap:24px;padding-top:20px;padding-bottom:56px}
+ .hero .fotos{order:-1;flex-basis:100%;display:block}
+ .hero .fotos .peq{display:none}
+ .hero .fotos .grande{width:100%;height:460px;border-radius:180px 180px 8px 8px}
+ .hero .txt{gap:18px}
+ .hero .txt>p:not(.kick){display:none}
+ .hero h1{font-size:36px}
+ .kick{font-size:12px;letter-spacing:.24em}
+ /* coleções e provador: deslizar para o lado */
+ .grade,.provador{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:clamp(20px,4vw,32px);gap:14px;margin:0 calc(-1 * clamp(20px,4vw,32px));padding:0 clamp(20px,4vw,32px) 8px;scrollbar-width:none}
+ .grade::-webkit-scrollbar,.provador::-webkit-scrollbar{display:none}
+ .grade>*,.provador>*{flex:0 0 78%;scroll-snap-align:start}
+ .card img,.provador img{height:430px}
+ .dica{display:block;text-align:center;font-size:13px;color:#8A5A2B;letter-spacing:.08em;margin:14px 0 0}
+ .escuro .dica{color:#D2A877}
+ .duas>img{height:420px}
+ .secao{padding-top:64px;padding-bottom:64px}
+ /* lojas no celular: sem mapa, mais compacto */
+ .loja{padding:18px;gap:12px}
+ .loja .mapa{display:none}
+ .loja h3{font-size:26px}
+ .loja .info{font-size:16px;gap:12px}
+ .loja .info:nth-of-type(3){display:none}
+ .loja .acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .loja .acoes .btn{padding:10px 12px;min-height:46px;font-size:14px;justify-content:center;letter-spacing:.02em}
+ .lojas{gap:16px}
+}
 </style>
 </head>
 <body>
-<main>
-<div class="foto" role="img" aria-label="Look da Anna Lara Modas"></div>
-<div class="conteudo">
-<img class="logo" src="logo.png" alt="Anna Lara Modas" width="1017" height="367">
-<p class="sel">NOSSO SITE ESTÁ CHEGANDO</p>
-<h1>Em breve.</h1>
-<p>Novidades toda semana, com o precinho que vocês <em>amam</em>. Enquanto o site não fica pronto, acompanhe a gente no Instagram ou chame no WhatsApp.</p>
-<div class="botoes">
-<a class="btn cheio" href="https://wa.me/5534998555652">
-<img src="whatsapp-branco.svg" alt="" width="20" height="20">
-WhatsApp</a>
-<a class="btn" href="https://www.instagram.com/annalaramodas_patosdeminas/">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
-@annalaramodas_patosdeminas</a>
-</div>
-<div class="end">
-<strong>Visite a loja:</strong> Av. Afonso Queiroz, 1417 – Sebastião Amorim, Patos de Minas – MG<br>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Afonso+Queiroz,+1417,+Patos+de+Minas" style="color:#8A5A2B">Abrir no Google Maps</a>
-</div>
-</div>
+
+<header>
+ <div class="wrap topo">
+  <a class="logo" href="#inicio"><img src="fotos/logo.png" alt="Anna Lara Modas" width="1017" height="367"></a>
+  <nav aria-label="Menu principal">
+   <a href="#colecoes">Ocasiões</a>
+   <a href="#provador">Provador</a>
+   <a href="#loja">A loja</a>
+   <a href="#visite">Nossas lojas</a>
+  </nav>
+  <a class="btn cheio" href="https://wa.me/5534998555652"><img src="fotos/whatsapp-branco.svg" alt="">WhatsApp</a>
+ </div>
+</header>
+
+<main id="inicio">
+ <section class="wrap hero">
+  <div class="txt">
+   <p class="kick">Moda feminina com estilo</p>
+   <h1>Novidades toda semana, com o precinho que vocês <em>amam</em>.</h1>
+   <p>Vestidos, jeans, looks de festa e peças para o dia a dia. Venha experimentar no nosso provador ou chame a gente no WhatsApp.</p>
+   <div class="acoes">
+    <a class="btn cheio" href="#visite">Nossas lojas</a>
+    <a class="btn" href="#provador">Ver o provador da semana</a>
+   </div>
+  </div>
+  <div class="fotos">
+   <img class="grande" src="fotos/destaque-couro.jpg" alt="Conjunto de couro preto com bolsa de pelo vinho">
+   <img class="peq" src="fotos/destaque-pelo.jpg" alt="Jaqueta de pelo vinho com conjunto de couro preto" style="object-position:50% 18%">
+   <img class="peq" src="fotos/destaque-blazer.jpg" alt="Blazer marrom bordado com botas de cano alto" style="object-position:50% 22%">
+  </div>
+ </section>
+
+ <section id="colecoes" class="escuro">
+  <div class="wrap secao">
+   <div class="cab">
+    <div><p class="kick">Para cada ocasião</p><h2>Tem look para tudo</h2></div>
+    <p>Do dia a dia à festa, a arara muda toda semana. Venha experimentar.</p>
+   </div>
+   <div class="grade">
+    <figure class="card"><img src="fotos/dia-a-dia.jpg" alt="Conjunto rosé de colete e calça" style="object-position:50% 25%"><figcaption><span>Dia a dia</span><small>Jeans, blusas e conjuntos para usar sempre.</small></figcaption></figure>
+    <figure class="card"><img src="fotos/colecao-nova.jpg" alt="Vestido azul frente única" style="object-position:50% 20%"><figcaption><span>Encontros e eventos</span><small>Vestidos para jantar, aniversário e happy hour.</small></figcaption></figure>
+    <figure class="card"><img src="fotos/festa.jpg" alt="Vestido preto longo de festa" style="object-position:40% 30%"><figcaption><span>Festa</span><small>Peças para brilhar nas noites especiais.</small></figcaption></figure>
+   </div>
+   <p class="dica">Deslize para o lado para ver mais →</p>
+  </div>
+ </section>
+
+ <section id="provador" class="wrap secao">
+  <div class="centro">
+   <p class="kick">Direto do nosso provador</p>
+   <h2 id="provador-titulo">Provador da semana</h2>
+   <p id="provador-texto">Os looks que passaram pelo nosso provador nesta semana.</p>
+  </div>
+  <div class="provador" id="provador-fotos"><p class="vazio">Carregando fotos…</p></div>
+  <p class="dica">Deslize para o lado para ver mais →</p>
+  <div class="acoes" style="justify-content:center;margin-top:40px">
+   <a class="btn" href="https://www.instagram.com/annalaramodas_patosdeminas/">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+    Siga @annalaramodas_patosdeminas</a>
+  </div>
+ </section>
+
+ <section id="loja" class="bege">
+  <div class="wrap secao duas">
+   <img src="fotos/destaque-camisa.jpg" alt="Camisa branca com corset preto da Anna Lara Modas" style="object-position:50% 25%">
+   <div class="txt">
+    <p class="kick">A loja</p>
+    <h2>Duas lojas, o mesmo carinho</h2>
+    <p>[CONTE AQUI A HISTÓRIA DA LOJA: quando abriu, quem está por trás, o que vocês mais gostam de oferecer para as clientes.]</p>
+    <p>Atendimento de perto, peças escolhidas a dedo e novidade toda semana, sempre com preço justo.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="visite" class="wrap secao">
+  <div class="cab">
+   <div><p class="kick">Venha nos visitar</p><h2>Nossas lojas</h2></div>
+   <p style="color:#4A3F35">Estamos em Patos de Minas e em Lagoa Formosa. Escolha a mais perto de você.</p>
+  </div>
+  <div class="lojas">
+   <article class="loja">
+    <iframe class="mapa" title="Mapa da loja de Patos de Minas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Afonso+Queiroz,+1417,+Patos+de+Minas+-+MG&amp;output=embed"></iframe>
+    <h3>Patos de Minas</h3>
+    <div class="info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><strong>Endereço</strong>Av. Afonso Queiroz, 1417 – Sebastião Amorim<br>Patos de Minas – MG</div></div>
+    <div class="info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Horário</strong>Segunda a sexta: 9h às 19h<br>Sábado: 9h às 14h</div></div>
+    <div class="info"><img src="fotos/whatsapp-verde.svg" alt="" width="24" height="24"><div><strong>WhatsApp</strong><a href="https://wa.me/5534998555652">(34) 99855-5652</a></div></div>
+    <div class="acoes">
+     <a class="btn cheio" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Afonso+Queiroz,+1417,+Patos+de+Minas+-+MG">Como chegar</a>
+     <a class="btn" href="https://wa.me/5534998555652"><img src="fotos/whatsapp-verde.svg" alt="">WhatsApp</a>
+    </div>
+   </article>
+   <article class="loja">
+    <iframe class="mapa" title="Mapa da loja de Lagoa Formosa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Ten.+Francisco+Sebasti%C3%A3o,+544,+Lagoa+Formosa+-+MG&amp;output=embed"></iframe>
+    <h3>Lagoa Formosa</h3>
+    <div class="info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><strong>Endereço</strong>R. Ten. Francisco Sebastião, 544<br>Lagoa Formosa – MG, 38720-000</div></div>
+    <div class="info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Horário</strong>Segunda a sexta: 9h às 19h<br>Sábado: 8h às 12h</div></div>
+    <div class="info"><img src="fotos/whatsapp-verde.svg" alt="" width="24" height="24"><div><strong>WhatsApp</strong><a href="https://wa.me/5534996470485">(34) 99647-0485</a></div></div>
+    <div class="acoes">
+     <a class="btn cheio" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Ten.+Francisco+Sebasti%C3%A3o,+544,+Lagoa+Formosa+-+MG">Como chegar</a>
+     <a class="btn" href="https://wa.me/5534996470485"><img src="fotos/whatsapp-verde.svg" alt="">WhatsApp</a>
+    </div>
+   </article>
+  </div>
+ </section>
 </main>
-<a class="wpp" href="https://wa.me/5534998555652" aria-label="Fale com a Anna Lara Modas no WhatsApp"><img src="whatsapp-verde.svg" alt=""></a>
+
+<footer>
+ <div class="wrap">
+  <img src="fotos/logo.png" alt="Anna Lara Modas" width="1017" height="367">
+  <nav aria-label="Rodapé">
+   <a href="https://www.instagram.com/annalaramodas_patosdeminas/">Instagram</a>
+   <a href="https://wa.me/5534998555652">WhatsApp</a>
+   <a href="#visite">Nossas lojas</a>
+  </nav>
+  <span style="font-size:14px">© 2026 Anna Lara Modas</span>
+ </div>
+</footer>
+
+<a class="wpp" href="https://wa.me/5534998555652" aria-label="Fale com a Anna Lara Modas no WhatsApp"><img src="fotos/whatsapp-verde.svg" alt=""></a>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada do provador">
+ <span class="cont" id="zoom-cont"></span>
+ <button class="fechar" type="button" id="zoom-fechar" aria-label="Fechar">×</button>
+ <button class="seta ant" type="button" id="zoom-ant" aria-label="Foto anterior">‹</button>
+ <img id="zoom-img" alt="">
+ <p class="leg" id="zoom-leg"></p>
+ <a class="btn" id="zoom-wpp" href="https://wa.me/5534998555652"><img src="fotos/whatsapp-branco.svg" alt="" style="width:20px;height:20px">Quero esse look</a>
+ <button class="seta prox" type="button" id="zoom-prox" aria-label="Próxima foto">›</button>
+</div>
+
+<script>
+// Carrega o "Provador da semana" do arquivo editado pelo painel (/admin)
+(function(){
+  var lista=[], atual=0, z=document.getElementById('zoom'), zi=document.getElementById('zoom-img');
+  function mostrar(){ var f=lista[atual]; zi.src=f.foto; zi.alt=f.legenda||'Look do provador';
+    document.getElementById('zoom-leg').textContent=f.legenda||'';
+    document.getElementById('zoom-cont').textContent=(atual+1)+' de '+lista.length;
+    var foto=new URL(f.foto,location.href).href;
+    var msg='Oi! Vi no site o look do provador'+(f.legenda?': '+f.legenda:'')+'. Ainda tem disponível?\n\nFoto: '+foto;
+    document.getElementById('zoom-wpp').href='https://wa.me/5534998555652?text='+encodeURIComponent(msg);
+    var um=lista.length<2; document.getElementById('zoom-ant').style.display=um?'none':''; document.getElementById('zoom-prox').style.display=um?'none':''; }
+  function abrir(i){ atual=i; mostrar(); z.classList.add('aberto'); document.body.style.overflow='hidden'; document.getElementById('zoom-fechar').focus(); }
+  function fechar(){ z.classList.remove('aberto'); document.body.style.overflow=''; }
+  function passo(d){ atual=(atual+d+lista.length)%lista.length; mostrar(); }
+  window.abrir=abrir;
+  // Passa as fotos sozinho a cada 5 s (só no carrossel do celular)
+  var box=document.getElementById('provador-fotos');
+  var pausa=0, reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ['touchstart','pointerdown','wheel'].forEach(function(ev){ box.addEventListener(ev,function(){ pausa=Date.now()+12000; },{passive:true}); });
+  setInterval(function(){
+    if(reduz||z.classList.contains('aberto')||Date.now()<pausa||document.hidden) return;
+    if(box.scrollWidth<=box.clientWidth+5) return; // grade no computador: nada a fazer
+    var r=box.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; // fora da tela
+    var item=box.firstElementChild; if(!item) return;
+    var passo=item.getBoundingClientRect().width+14;
+    var fim=box.scrollLeft+box.clientWidth>=box.scrollWidth-5;
+    box.scrollTo({left:fim?0:box.scrollLeft+passo,behavior:'smooth'});
+  },5000);
+  document.getElementById('zoom-fechar').onclick=fechar;
+  document.getElementById('zoom-ant').onclick=function(){passo(-1);};
+  document.getElementById('zoom-prox').onclick=function(){passo(1);};
+  z.addEventListener('click',function(e){ if(e.target===z) fechar(); });
+  document.addEventListener('keydown',function(e){ if(!z.classList.contains('aberto')) return;
+    if(e.key==='Escape') fechar(); if(e.key==='ArrowRight') passo(1); if(e.key==='ArrowLeft') passo(-1); });
+  var x0=null; zi.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  zi.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50) passo(dx<0?1:-1); });
+  var box=document.getElementById('provador-fotos');
+  fetch('dados/provador.json?v='+Date.now(),{cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      if(d.titulo) document.getElementById('provador-titulo').textContent=d.titulo;
+      var t=document.getElementById('provador-texto');
+      if(d.texto){ t.textContent=d.texto; } else { t.style.display='none'; }
+      box.textContent='';
+      var fotos=(d.fotos||[]).filter(function(f){return f&&f.foto;});
+      if(!fotos.length){ box.innerHTML='<p class="vazio">Em breve, novos looks no provador.</p>'; return; }
+      lista=[];
+      fotos.forEach(function(f){
+        var fig=document.createElement('figure');
+        var img=document.createElement('img');
+        img.src=f.foto; img.alt=f.legenda||'Look do provador'; img.loading='lazy';
+        (function(i){ img.addEventListener('click',function(){ abrir(i); }); })(lista.length); lista.push(f);
+        fig.appendChild(img);
+        if(f.legenda){ var c=document.createElement('figcaption'); c.textContent=f.legenda; fig.appendChild(c); }
+        box.appendChild(fig);
+      });
+    })
+    .catch(function(){ box.innerHTML='<p class="vazio">Não foi possível carregar o provador agora.</p>'; });
+})();
+</script>
 </body>
 </html>
