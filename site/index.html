@@ -80,14 +80,29 @@ footer nav a{color:#F7F3EE}
 /* whatsapp fixo */
 .wpp{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(20,18,16,.25)}
 .wpp img{width:38px;height:38px}
+.dica{display:none}
 @media (max-width:640px){
  header{position:static}
  .topo .btn{display:none}
  .topo .logo img{width:140px}
- .hero .fotos .grande{height:440px}
- .hero .fotos .peq{height:212px}
- .card img,.provador img{height:420px}
+ /* abertura no celular: foto primeiro, menos texto */
+ .hero{gap:24px;padding-top:20px;padding-bottom:56px}
+ .hero .fotos{order:-1;flex-basis:100%;display:block}
+ .hero .fotos .peq{display:none}
+ .hero .fotos .grande{width:100%;height:460px;border-radius:180px 180px 8px 8px}
+ .hero .txt{gap:18px}
+ .hero .txt>p:not(.kick){display:none}
+ .hero h1{font-size:36px}
+ .kick{font-size:12px;letter-spacing:.24em}
+ /* coleções e provador: deslizar para o lado */
+ .grade,.provador{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:clamp(20px,4vw,32px);gap:14px;margin:0 calc(-1 * clamp(20px,4vw,32px));padding:0 clamp(20px,4vw,32px) 8px;scrollbar-width:none}
+ .grade::-webkit-scrollbar,.provador::-webkit-scrollbar{display:none}
+ .grade>*,.provador>*{flex:0 0 78%;scroll-snap-align:start}
+ .card img,.provador img{height:430px}
+ .dica{display:block;text-align:center;font-size:13px;color:#8A5A2B;letter-spacing:.08em;margin:14px 0 0}
+ .escuro .dica{color:#D2A877}
  .duas>img{height:420px}
+ .secao{padding-top:64px;padding-bottom:64px}
 }
 </style>
 </head>
@@ -135,6 +150,7 @@ footer nav a{color:#F7F3EE}
     <a class="card" href="https://wa.me/5534998555652"><img src="fotos/jeans.jpg" alt="Calça jeans clara" style="object-position:70% 50%"><span>All Jeans</span></a>
     <a class="card" href="https://wa.me/5534998555652"><img src="fotos/festa.jpg" alt="Vestido preto longo de festa" style="object-position:40% 30%"><span>Festa</span></a>
    </div>
+   <p class="dica">Deslize para o lado para ver mais →</p>
   </div>
  </section>
 
@@ -145,6 +161,7 @@ footer nav a{color:#F7F3EE}
    <p id="provador-texto">Os looks que passaram pelo nosso provador nesta semana.</p>
   </div>
   <div class="provador" id="provador-fotos"><p class="vazio">Carregando fotos…</p></div>
+  <p class="dica">Deslize para o lado para ver mais →</p>
   <div class="acoes" style="justify-content:center;margin-top:40px">
    <a class="btn" href="https://www.instagram.com/annalaramodas_patosdeminas/">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
