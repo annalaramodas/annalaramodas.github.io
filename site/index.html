@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Anna Lara Modas | Moda feminina em Patos de Minas</title>
-<meta name="description" content="Anna Lara Modas: moda feminina em Patos de Minas. Novidades toda semana, com o precinho que vocês amam.">
+<title>Anna Lara Modas | Moda feminina em Patos de Minas e Lagoa Formosa</title>
+<meta name="description" content="Anna Lara Modas: moda feminina com lojas em Patos de Minas e Lagoa Formosa. Novidades toda semana, com o precinho que vocês amam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +73,10 @@ nav a:hover{color:#8A5A2B}
 .info{display:flex;gap:16px;align-items:flex-start;font-size:18px;line-height:1.5}
 .info svg,.info img{flex:none;margin-top:3px;width:24px;height:24px}
 .info strong{display:block;font-weight:600}
+.lojas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.loja{background:#fff;border:1px solid #E2D8CB;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.loja h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:30px;margin:0}
+.loja .mapa{height:240px}
 .mapa{border:0;width:100%;height:460px;border-radius:8px;background:#E6DCCF}
 /* rodapé */
 footer{background:#141210;color:#CFC5B8}
@@ -129,7 +133,7 @@ footer nav a{color:#F7F3EE}
    <a href="#colecoes">Ocasiões</a>
    <a href="#provador">Provador</a>
    <a href="#loja">A loja</a>
-   <a href="#visite">Visite</a>
+   <a href="#visite">Nossas lojas</a>
   </nav>
   <a class="btn cheio" href="https://wa.me/5534998555652"><img src="fotos/whatsapp-branco.svg" alt="">WhatsApp</a>
  </div>
@@ -138,11 +142,11 @@ footer nav a{color:#F7F3EE}
 <main id="inicio">
  <section class="wrap hero">
   <div class="txt">
-   <p class="kick">Moda feminina em Patos de Minas</p>
+   <p class="kick">Moda feminina com estilo</p>
    <h1>Novidades toda semana, com o precinho que vocês <em>amam</em>.</h1>
    <p>Vestidos, jeans, looks de festa e peças para o dia a dia. Venha experimentar no nosso provador ou chame a gente no WhatsApp.</p>
    <div class="acoes">
-    <a class="btn cheio" href="#visite">Como chegar na loja</a>
+    <a class="btn cheio" href="#visite">Nossas lojas</a>
     <a class="btn" href="#provador">Ver o provador da semana</a>
    </div>
   </div>
@@ -188,36 +192,42 @@ footer nav a{color:#F7F3EE}
    <img src="fotos/destaque-camisa.jpg" alt="Camisa branca com corset preto da Anna Lara Modas" style="object-position:50% 25%">
    <div class="txt">
     <p class="kick">A loja</p>
-    <h2>Feita para a mulher de Patos de Minas</h2>
+    <h2>Duas lojas, o mesmo carinho</h2>
     <p>[CONTE AQUI A HISTÓRIA DA LOJA: quando abriu, quem está por trás, o que vocês mais gostam de oferecer para as clientes.]</p>
     <p>Atendimento de perto, peças escolhidas a dedo e novidade toda semana, sempre com preço justo.</p>
    </div>
   </div>
  </section>
 
- <section id="visite" class="wrap secao duas" style="align-items:flex-start">
-  <div class="txt" style="display:flex;flex-direction:column;gap:26px">
-   <p class="kick">Venha nos visitar</p>
-   <h2>Esperamos você</h2>
-   <div class="info">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-    <div><strong>Endereço</strong>Av. Afonso Queiroz, 1417 – Sebastião Amorim<br>Patos de Minas – MG</div>
-   </div>
-   <div class="info">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-    <div><strong>Horário</strong>Segunda a sexta: 9h às 19h<br>Sábado: 9h às 14h</div>
-   </div>
-   <div class="info">
-    <img src="fotos/whatsapp-verde.svg" alt="" width="24" height="24" style="flex:none;margin-top:3px">
-    <div><strong>WhatsApp</strong><a href="https://wa.me/5534998555652">(34) 99855-5652</a></div>
-   </div>
-   <div class="acoes">
-    <a class="btn cheio" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Afonso+Queiroz,+1417,+Patos+de+Minas">Abrir no Google Maps</a>
-    <a class="btn" href="https://wa.me/5534998555652"><img src="fotos/whatsapp-verde.svg" alt="">Chamar no WhatsApp</a>
-   </div>
+ <section id="visite" class="wrap secao">
+  <div class="cab">
+   <div><p class="kick">Venha nos visitar</p><h2>Nossas lojas</h2></div>
+   <p style="color:#4A3F35">Estamos em Patos de Minas e em Lagoa Formosa. Escolha a mais perto de você.</p>
   </div>
-  <iframe class="mapa" title="Mapa da loja Anna Lara Modas" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-   src="https://www.google.com/maps?q=Av.+Afonso+Queiroz,+1417,+Patos+de+Minas+-+MG&amp;output=embed"></iframe>
+  <div class="lojas">
+   <article class="loja">
+    <iframe class="mapa" title="Mapa da loja de Patos de Minas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Afonso+Queiroz,+1417,+Patos+de+Minas+-+MG&amp;output=embed"></iframe>
+    <h3>Patos de Minas</h3>
+    <div class="info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><strong>Endereço</strong>Av. Afonso Queiroz, 1417 – Sebastião Amorim<br>Patos de Minas – MG</div></div>
+    <div class="info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Horário</strong>Segunda a sexta: 9h às 19h<br>Sábado: 9h às 14h</div></div>
+    <div class="info"><img src="fotos/whatsapp-verde.svg" alt="" width="24" height="24"><div><strong>WhatsApp</strong><a href="https://wa.me/5534998555652">(34) 99855-5652</a></div></div>
+    <div class="acoes">
+     <a class="btn cheio" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Afonso+Queiroz,+1417,+Patos+de+Minas+-+MG">Como chegar</a>
+     <a class="btn" href="https://wa.me/5534998555652"><img src="fotos/whatsapp-verde.svg" alt="">Chamar no WhatsApp</a>
+    </div>
+   </article>
+   <article class="loja">
+    <iframe class="mapa" title="Mapa da loja de Lagoa Formosa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Ten.+Francisco+Sebasti%C3%A3o,+544,+Lagoa+Formosa+-+MG&amp;output=embed"></iframe>
+    <h3>Lagoa Formosa</h3>
+    <div class="info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><strong>Endereço</strong>R. Ten. Francisco Sebastião, 544<br>Lagoa Formosa – MG, 38720-000</div></div>
+    <div class="info"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8A5A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>Horário</strong>Segunda a sexta: 9h às 19h<br>Sábado: 8h às 12h</div></div>
+    <div class="info"><img src="fotos/whatsapp-verde.svg" alt="" width="24" height="24"><div><strong>WhatsApp</strong><a href="https://wa.me/5534996470485">(34) 99647-0485</a></div></div>
+    <div class="acoes">
+     <a class="btn cheio" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Ten.+Francisco+Sebasti%C3%A3o,+544,+Lagoa+Formosa+-+MG">Como chegar</a>
+     <a class="btn" href="https://wa.me/5534996470485"><img src="fotos/whatsapp-verde.svg" alt="">Chamar no WhatsApp</a>
+    </div>
+   </article>
+  </div>
  </section>
 </main>
 
@@ -227,7 +237,7 @@ footer nav a{color:#F7F3EE}
   <nav aria-label="Rodapé">
    <a href="https://www.instagram.com/annalaramodas_patosdeminas/">Instagram</a>
    <a href="https://wa.me/5534998555652">WhatsApp</a>
-   <a href="#visite">Como chegar</a>
+   <a href="#visite">Nossas lojas</a>
   </nav>
   <span style="font-size:14px">© 2026 Anna Lara Modas</span>
  </div>
