@@ -2,9 +2,45 @@
   "titulo": "Provador da semana",
   "texto": "Os looks que passaram pelo nosso provador nesta semana.",
   "fotos": [
-    { "foto": "/site/fotos/provador/provador-1.jpg", "legenda": "Vestido longo" },
-    { "foto": "/site/fotos/provador/provador-2.jpg", "legenda": "Conjunto de tricô" },
-    { "foto": "/site/fotos/provador/provador-3.jpg", "legenda": "Vestido de babados" },
-    { "foto": "/site/fotos/provador/provador-4.jpg", "legenda": "Vestido rosa" }
+    {
+      "foto": "/site/fotos/provador/provador-01.jpg",
+      "legenda": "Conjunto de renda"
+    },
+    {
+      "foto": "/site/fotos/provador/provador-02.jpg",
+      "legenda": "Macaquinho tomara que caia"
+    },
+    {
+      "foto": "/site/fotos/provador/provador-03.jpg",
+      "legenda": "Macaquinho com amarração nas costas"
+    },
+    {
+      "foto": "/site/fotos/provador/provador-04.jpg",
+      "legenda": "Vestido longo preto"
+    },
+    {
+      "foto": "/site/fotos/provador/provador-05.jpg",
+      "legenda": "Vestido longo vermelho"
+    },
+    {
+      "foto": "/site/fotos/provador/provador-06.jpg",
+      "legenda": "Vestido de tricô ombro a ombro"
+    },
+    {
+      "foto": "/site/fotos/provador/provador-07.jpg",
+      "legenda": "Vestido preto assimétrico"
+    },
+    {
+      "foto": "/site/fotos/provador/provador-08.jpg",
+      "legenda": "Detalhe do vestido assimétrico"
+    },
+    {
+      "foto": "/site/fotos/provador/provador-09.jpg",
+      "legenda": "Conjunto azul"
+    },
+    {
+      "foto": "/site/fotos/provador/provador-10.jpg",
+      "legenda": "Conjunto rosé"
+    }
   ]
 }

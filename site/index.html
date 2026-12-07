@@ -49,8 +49,16 @@ nav a:hover{color:#8A5A2B}
 .cab p{margin:0;font-size:17px;max-width:440px}
 .escuro .cab p{color:#CFC5B8}
 .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:14px}
+.card{margin:0;color:inherit;display:flex;flex-direction:column;gap:14px}
+.card figcaption{display:flex;flex-direction:column;gap:6px}
 .card img{width:100%;height:480px;object-fit:cover;border-radius:6px}
+.card small{font-size:15px;line-height:1.5;color:#CFC5B8}
+.faixa{overflow:hidden;border-bottom:1px solid #2E2925;padding:22px 0}
+.faixa-trilho{display:flex;width:max-content;gap:34px;align-items:center;animation:rolar 38s linear infinite}
+.faixa span{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,3vw,40px);color:#F7F3EE;white-space:nowrap}
+.faixa i{font-style:normal;color:#D2A877;font-size:18px}
+@keyframes rolar{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.faixa-trilho{animation:none;flex-wrap:wrap;width:auto;justify-content:center;padding:0 20px}}
 .card span{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:26px}
 /* provador */
 .centro{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:44px}
@@ -124,7 +132,7 @@ footer nav a{color:#F7F3EE}
  <div class="wrap topo">
   <a class="logo" href="#inicio"><img src="fotos/logo.png" alt="Anna Lara Modas" width="1017" height="367"></a>
   <nav aria-label="Menu principal">
-   <a href="#colecoes">Coleções</a>
+   <a href="#colecoes">Ocasiões</a>
    <a href="#provador">Provador</a>
    <a href="#loja">A loja</a>
    <a href="#visite">Visite</a>
@@ -152,15 +160,16 @@ footer nav a{color:#F7F3EE}
  </section>
 
  <section id="colecoes" class="escuro">
-  <div class="wrap secao">
+  <div class="faixa" aria-label="Categorias: Vestidos, Jeans, Conjuntos, Blusas, Moda festa, Looks de rodeio"><div class="faixa-trilho" aria-hidden="true"><span>Vestidos</span><i aria-hidden="true">✦</i><span>Jeans</span><i aria-hidden="true">✦</i><span>Conjuntos</span><i aria-hidden="true">✦</i><span>Blusas</span><i aria-hidden="true">✦</i><span>Moda festa</span><i aria-hidden="true">✦</i><span>Looks de rodeio</span><i aria-hidden="true">✦</i><span>Vestidos</span><i aria-hidden="true">✦</i><span>Jeans</span><i aria-hidden="true">✦</i><span>Conjuntos</span><i aria-hidden="true">✦</i><span>Blusas</span><i aria-hidden="true">✦</i><span>Moda festa</span><i aria-hidden="true">✦</i><span>Looks de rodeio</span><i aria-hidden="true">✦</i></div></div>
+  <div class="wrap secao" style="padding-top:72px">
    <div class="cab">
-    <div><p class="kick">Na arara agora</p><h2>Nossas coleções</h2></div>
-    <p>Peças novas chegam toda semana. Gostou de alguma? Mande o print no WhatsApp e a gente separa pra você.</p>
+    <div><p class="kick">Para cada ocasião</p><h2>Tem look para tudo</h2></div>
+    <p>Do dia a dia à festa, a arara muda toda semana. Venha experimentar.</p>
    </div>
    <div class="grade">
-    <a class="card" href="https://wa.me/5534998555652"><img src="fotos/colecao-nova.jpg" alt="Vestido azul frente única" style="object-position:50% 20%"><span>Coleção nova</span></a>
-    <a class="card" href="https://wa.me/5534998555652"><img src="fotos/jeans.jpg" alt="Calça jeans clara" style="object-position:70% 50%"><span>All Jeans</span></a>
-    <a class="card" href="https://wa.me/5534998555652"><img src="fotos/festa.jpg" alt="Vestido preto longo de festa" style="object-position:40% 30%"><span>Festa</span></a>
+    <figure class="card"><img src="fotos/jeans.jpg" alt="Calça jeans clara com body" style="object-position:70% 50%"><figcaption><span>Dia a dia</span><small>Jeans, blusas e conjuntos para usar sempre.</small></figcaption></figure>
+    <figure class="card"><img src="fotos/colecao-nova.jpg" alt="Vestido azul frente única" style="object-position:50% 20%"><figcaption><span>Encontros e eventos</span><small>Vestidos para jantar, aniversário e happy hour.</small></figcaption></figure>
+    <figure class="card"><img src="fotos/festa.jpg" alt="Vestido preto longo de festa" style="object-position:40% 30%"><figcaption><span>Festa</span><small>Peças para brilhar nas noites especiais.</small></figcaption></figure>
    </div>
    <p class="dica">Deslize para o lado para ver mais →</p>
   </div>
