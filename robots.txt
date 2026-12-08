@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /painel/
+Disallow: /admin/
+Allow: /
+
+Sitemap: https://annalaramodas.com.br/sitemap.xml
